@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry ❤️</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #ffcccc, #ffe6e6);
+        overflow: hidden;
+        margin-top: 100px;
+    }
+
+    h1 {
+        color: #d63333;
+        font-size: 38px;
+    }
+
+    p {
+        font-size: 22px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        margin: 15px;
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #28a745;
+        color: white;
+    }
+
+    #defBtn {
+        background-color: #ff4d6d;
+        color: white;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    #message {
+        margin-top: 30px;
+        font-size: 26px;
+        color: #cc0000;
+        display: none;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        color: red;
+        font-size: 20px;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-100vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>I'm sorry vaava will u forgive me..? 😔</h1>
+<p>Please forgive me ❤️</p>
+
+<button onclick="showLove()">Yes 💚</button>
+<button onclick="showLove()">Definitely 💖</button>
+
+<div id="message">
+    My Vaaavaa 😭💋<br>
+    Please forgive me 🥺❤️<br>
+    Talk to me 😔😘
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showLove() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("music").play();
+
+    // hearts
+    setInterval(createHeart, 300);
+
+    // "I miss u" popup after 3 seconds
+    setTimeout(() => {
+        alert("I miss u so much 😭❤️");
+    }, 3000);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
